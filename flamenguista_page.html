@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Desafio Antigrumes!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <img src="Gb_do_Kit_gay_desenho.jpg" alt="Gb do Kit gay em versão desenho fofa" class="gb-foto-header">
+        <h1>Gb do Kit gay, chegamos à segunda fase!</h1>
+        <p>Prepare-se para o teste final contra os Grumetes!</p>
+    </header>
+
+    <div class="container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3pwa3B5dGRrYTBxMnF2ajhpamQxNG85cjBmM3N1MnI4c3l2ZWM2bSZlcD1WMV9pbnRlcm5hbF9naWZfY29uZmVyJmN0PWc/uVR4vH3gG0Xqg/giphy.gif" alt="Pessoa pensando" class="funny-gif">
+        <h2>PARA VOCÊ PASSAR PARA A PRÓXIMA PÁGINA:</h2>
+        <p class="flamengo-text">VOCÊ DEVERÁ SE TORNAR FLAMENGUISTA!</p>
+        <p class="flamengo-text">Toque no botão abaixo para declarar sua nova paixão!</p>
+
+        <button id="flamengo-button">
+            VIREI A CASACA, SOU MENGÃO AGORA PORRA!
+        </button>
+
+        <div id="flamengo-secret-message" class="hidden">
+            <h3>HAHAHA! Caiu na pegadinha!</h3>
+            <p>Eu sabia que você não faria isso. Mas, só por ter chegado até aqui, merece a próxima e última fase!</p>
+            <p>Seja lá qual for seu time (me recuso a escreve o nome do seu time), eu te amo menos que o Flamengo (e olha que é muito amor!).</p>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMTRjMGd3dG8zb2V1bzJqYm90c2x2OW53NGF4c2NqY2V1Zjl3ZWpjeCZlcD1WMV9pbnRlcm5hbF9naWZfY29uZmVyJmN0PWc/dM2w0D10Hjv8Y/giphy.gif" alt="Torcida do Flamengo" class="funny-gif">
+            <button id="final-page-button" class="next-button">IR PARA A MENSAGEM FINAL</button>
+        </div>
+    </div>
+
+
+    <script>
+        const flamengoButton = document.getElementById('flamengo-button');
+        const flamengoSecretMessage = document.getElementById('flamengo-secret-message');
+        const finalPageButton = document.getElementById('final-page-button');
+
+        flamengoButton.addEventListener('click', () => {
+            flamengoButton.remove();
+            flamengoSecretMessage.classList.remove('hidden');
+        });
+
+        finalPageButton.addEventListener('click', () => {
+            window.location.href = 'final_page.html';
+        });
+    </script>
+
+</body>
+</html>

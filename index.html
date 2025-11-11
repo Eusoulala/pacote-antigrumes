@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pacote Antigrumes - FASE 1</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+
+    <audio id="background-music" loop autoplay>
+
+        <source src="sua_musica.mp3" type="audio/mpeg">
+
+        Seu navegador não suporta áudio.
+
+    </audio>
+
+    <div id="lyrics-container"></div>
+
+   
+
+    <header>
+
+        <h1>ALERTA MÁXIMO, Gb do Kit gay!</h1>
+
+        <p>Um foguete de "grumes" está a caminho. Prepare-se para a interceptação!</p>
+
+    </header>
+
+
+
+    <div class="container">
+
+        <img id="flying-rocket" src="foguete.png" alt="Foguete voando" class="flying-rocket">
+
+        <div id="rocket-smoke" class="hidden"></div>
+
+       
+
+        <div id="perfection-area" class="hidden">
+
+            <img id="perfection-img"
+
+                 src="Gb_do_Kit_gay_desenho.jpg"
+
+                 alt="Foto de Gb do Kit gay"
+
+                 class="perfection-photo"
+
+            >
+
+            <p id="perfection-text" class="perfection-text-initial">
+
+                CLIQUE NESSA PERFEIÇÃO
+
+            </p>
+
+        </div>
+
+       
+
+    </div>
+
+
+
+    <script>
+    const flyingRocket = document.getElementById('flying-rocket');
+    const rocketSmoke = document.getElementById('rocket-smoke');
+    const perfectionArea = document.getElementById('perfection-area');
+    const perfectionImg = document.getElementById('perfection-img');
+    const perfectionText = document.getElementById('perfection-text');
+    const music = document.getElementById('background-music');
+    const lyricsContainer = document.getElementById('lyrics-container');
+
+    // Mantenha o nome exato do arquivo dela e do seu
+    const herPhotoSrc = "Gb_do_Kit_gay_desenho.jpg"; 
+    const myPhotoSrc = "perfeicao.jpg"; 
+    
+    const lyrics = [
+        // ... (Mantenha as letras da música aqui) ...
+    ];
+
+    // --- Lógica do Áudio e Letras ---
+    document.addEventListener('DOMContentLoaded', () => {
+        music.volume = 0.3;
+        music.play().catch(e => console.log("Erro ao tocar música:", e));
+
+        let currentLyricIndex = 0;
+        music.addEventListener('timeupdate', () => {
+            if (currentLyricIndex < lyrics.length && music.currentTime >= lyrics[currentLyricIndex].time) {
+                lyricsContainer.textContent = lyrics[currentLyricIndex].text;
+                currentLyricIndex++;
+            }
+        });
+        
+        // Inicia a animação do foguete após um pequeno delay
+        setTimeout(() => {
+            flyingRocket.classList.add('fly-and-crash');
+        }, 100);
+    });
+    
+    // --- Lógica da Animação do Foguete e Explosão ---
+    flyingRocket.addEventListener('animationend', () => {
+        if (flyingRocket.classList.contains('fly-and-crash')) {
+            flyingRocket.style.display = 'none';
+            rocketSmoke.classList.remove('hidden');
+            rocketSmoke.classList.add('show-smoke');
+            
+            // Após a fumaça, revela a área de perfeição
+            setTimeout(() => {
+                rocketSmoke.classList.add('hidden');
+                perfectionArea.classList.remove('hidden');
+                perfectionImg.classList.add('spin-and-stop'); // Inicia a rotação
+
+                // Adiciona um backup para garantir que a foto dela seja clicável
+                setTimeout(() => {
+                    perfectionImg.classList.add('ready-to-click');
+                }, 3100); // 3000ms da rotação + 100ms de segurança
+            }, 1000); // Duração da animação da fumaça
+        }
+    });
+
+    // Garante que a classe de clique é adicionada após a rotação
+    perfectionImg.addEventListener('animationend', (e) => {
+        // Verifica se a animação que terminou é a 'spin' (Rotação)
+        if (e.animationName === 'spin') {
+             perfectionImg.classList.remove('spin-and-stop');
+             perfectionImg.classList.add('ready-to-click');
+        }
+    });
+
+
+    // --- Lógica da Pegadinha de Clique (Troca de Foto e Navegação) ---
+    perfectionImg.addEventListener('click', () => {
+        // Verifica se a foto atual É A DELA E SE ESTÁ PRONTA PARA CLICAR
+        if (perfectionImg.classList.contains('ready-to-click') && perfectionImg.src.includes(herPhotoSrc)) {
+            // PRIMEIRO CLIQUE (Troca a foto)
+            perfectionImg.src = myPhotoSrc;
+            perfectionText.textContent = "NÃO, NESSA PERFEIÇÃO! CLIQUE AQUI PARA IR PARA A PRÓXIMA FASE!";
+            perfectionImg.classList.remove('ready-to-click'); 
+            perfectionImg.classList.add('my-photo-reveal', 'next-phase-link');
+        } 
+        // Verifica se a foto atual É A SUA e se pode navegar
+        else if (perfectionImg.classList.contains('next-phase-link') && perfectionImg.src.includes(myPhotoSrc)) {
+            // SEGUNDO CLIQUE (Navega)
+            window.location.href = 'flamenguista_page.html';
+        }
+    });
+</script>
+
+
+
+</body>
+
+</html>
